@@ -1,0 +1,119 @@
+{
+  "rawBase": "https://github.com/Anonymousnl/Rules/raw/master/Greasy",
+  "iconBase": "https://github.com/Anonymousnl/Rules/raw/refs/heads/master/Greasy/Icons",
+  "author": "Anonymousnl",
+  "namespace": "https://github.com/Anonymousnl/Rules/tree/master/Greasy",
+  "authorLinks": [
+    { "from": "https://github.com/AHCorn/Bilibili-Auto-Quality/" },
+    { "from": "https://github.com/AHCorn/Bilibili-Auto-Quality" },
+    { "from": "https://github.com/festoney8/bilibili-cleaner" },
+    { "from": "https://github.com/CamarilloG/douyu-cleaner/issues" },
+    { "from": "https://github.com/CamarilloG/douyu-cleaner" }
+  ],
+  "authorNames": [
+    "安和（AHCorn）",
+    "安和",
+    "AHCorn",
+    "festoney8",
+    "CamarilloG",
+    "Frequenk",
+    "carinene",
+    "ARIES",
+    "mankaki",
+    "Ai-Rcccccccc"
+  ],
+  "scripts": [
+    {
+      "id": "bilibili-auto-quality",
+      "readmeNo": 4,
+      "readmeName": "哔哩哔哩自动画质",
+      "upstream": "https://update.greasyfork.org/scripts/486151/x.user.js",
+      "output": "Greasy/哔哩哔哩自动画质.user.js",
+      "icon": "bilibili.png"
+    },
+    {
+      "id": "bilibili-cleaner",
+      "readmeNo": 5,
+      "readmeName": "哔哩哔哩页面净化",
+      "upstream": "https://update.greasyfork.org/scripts/479861/x.user.js",
+      "output": "Greasy/哔哩哔哩页面净化.user.js",
+      "icon": "bilibili.png"
+    },
+    {
+      "id": "douyu-cleaner",
+      "readmeNo": 6,
+      "readmeName": "斗鱼直播页面净化",
+      "upstream": "https://update.greasyfork.org/scripts/577816/x.user.js",
+      "output": "Greasy/斗鱼直播页面净化.user.js",
+      "icon": "douyu.png"
+    },
+    {
+      "id": "huya-cleaner",
+      "readmeNo": 7,
+      "readmeName": "虎牙直播功能增强",
+      "upstream": "https://raw.githubusercontent.com/CamarilloG/douyu-cleaner/main/huya-cleaner.user.js",
+      "output": "Greasy/虎牙直播功能增强.user.js",
+      "icon": "huya.png"
+    },
+    {
+      "id": "douyin-enhance",
+      "readmeNo": 8,
+      "readmeName": "抖音网页功能增强",
+      "upstream": "https://update.greasyfork.org/scripts/539942/x.user.js",
+      "output": "Greasy/抖音网页功能增强.user.js",
+      "icon": "douyin.png",
+      "rewrites": [
+        {
+          "from": "https://www.bigmodel.cn/invite?icode=GrgfvImGKwdq1i6nWogBXQZ3c5owLmCCcMQXWcJRS8E%3D",
+          "to": "https://open.bigmodel.cn/"
+        }
+      ]
+    },
+    {
+      "id": "iqiyi-no-pause-ad",
+      "readmeNo": 9,
+      "readmeName": "爱奇艺无暂停广告",
+      "upstream": "https://update.greasyfork.org/scripts/598335/x.user.js",
+      "output": "Greasy/爱奇艺去暂停广告.user.js",
+      "icon": "iqiyi.png"
+    },
+    {
+      "id": "youtube-quality",
+      "readmeNo": 10,
+      "readmeName": "油管视频优化大师",
+      "upstream": "https://update.greasyfork.org/scripts/584405/x.user.js",
+      "output": "Greasy/油管视频最高画质.user.js",
+      "icon": "youtube.png"
+    },
+    {
+      "id": "mini-pip",
+      "readmeNo": 11,
+      "readmeName": "视频自动小窗模式",
+      "upstream": "https://update.greasyfork.org/scripts/562978/x.user.js",
+      "output": "Greasy/视频自动小窗模式.user.js",
+      "icon": "PiP.png"
+    },
+    {
+      "id": "baidu-clean",
+      "readmeNo": 12,
+      "readmeName": "百度搜索页面净化",
+      "upstream": "https://update.greasyfork.org/scripts/543000/x.user.js",
+      "output": "Greasy/百度搜索页面净化.user.js",
+      "icon": "baidu.png"
+    },
+    {
+      "id": "bing-clean",
+      "readmeNo": 13,
+      "readmeName": "必应搜索净化增强",
+      "upstream": "https://update.greasyfork.org/scripts/450446/x.user.js",
+      "output": "Greasy/必应搜索精简优化.user.js",
+      "icon": "bing.png",
+      "dropMeta": [
+        {
+          "key": "connect",
+          "value": "geekzwzs.cn"
+        }
+      ]
+    }
+  ]
+}

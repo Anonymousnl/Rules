@@ -1,0 +1,14 @@
+{
+  "name": "rules-sync",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "按 README 上游定时同步生成 Greasy/ 下的用户脚本",
+  "scripts": {
+    "sync": "node sync.mjs",
+    "check": "node sync.mjs --check"
+  },
+  "dependencies": {
+    "js-beautify": "1.15.4"
+  }
+}

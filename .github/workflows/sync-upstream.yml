@@ -1,0 +1,44 @@
+name: sync-upstream
+
+on:
+  schedule:
+    # 每天 UTC 03:17 = 北京时间 11:17
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # 与 keepalive 共用同一并发组，避免两个工作流同时推送导致 non-fast-forward
+  group: master-write
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Tools/package-lock.json
+
+      - name: 安装依赖
+        working-directory: Tools
+        run: npm ci
+
+      - name: 同步上游并生成
+        run: node Tools/sync.mjs --commit
+
+      - name: 推送变更
+        if: always() && !cancelled()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin master
+          git push

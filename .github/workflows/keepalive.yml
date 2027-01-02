@@ -1,0 +1,38 @@
+name: keepalive
+
+on:
+  schedule:
+    # 每月 1 日、15 日 UTC 02:23 = 北京时间 10:23
+    # GitHub 在仓库连续 60 天无活动时会自动暂停定时工作流，这里每半月更新一次时间戳文件保持仓库活跃
+    - cron: '23 2 1,15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # 与 sync-upstream 共用同一并发组，避免两个工作流同时推送导致 non-fast-forward
+  group: master-write
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 更新保活时间戳并提交推送
+        shell: bash
+        run: |
+          date -u '+%Y-%m-%dT%H:%M:%SZ' > .github/keepalive.txt
+          git add -- .github/keepalive.txt
+          if git diff --cached --quiet; then
+            echo "无变化，不提交。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(keepalive): 更新保活时间戳"
+          git pull --rebase origin master
+          git push
